@@ -82,7 +82,10 @@ export const SKIP_REASONS: ReadonlyMap<number, string> = new Map([
   [3, 'the reserve is short of the full repayment'],
   [4, 'a sale, offset, refinance or intent is live on the loan'],
   [5, 'the collateral price is missing or distrusted'],
-  [6, 'the platform or the asset is paused'],
+  // A per-asset pause is not a skip for any standing instruction (vaipakam
+  // #3887): the lending and collateral assets' own pauses leave these
+  // repayment-side steps open, so 6 is the platform-wide pause only.
+  [6, 'the platform is paused'],
   [7, "the borrower's account is locked"],
   [8, "the collateral has not yet moved to the new holder's vault"],
   [9, 'a token refused a delivery of the payment'],
