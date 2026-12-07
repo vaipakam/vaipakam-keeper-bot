@@ -37,7 +37,7 @@ exits at start with a plain message if a setting is missing or malformed.
 ## Sample settings file
 
 The smallest working `.env` watches one network. This one watches Base
-Sepolia, the main test network:
+(chain id 8453):
 
 ```bash
 # The wallet that sends the steps. Use a fresh wallet that holds only
@@ -45,13 +45,13 @@ Sepolia, the main test network:
 KEEPER_PRIVATE_KEY=0x<your fresh wallet's private key>
 
 # The networks to watch, by chain id.
-CHAIN_IDS=84532
+CHAIN_IDS=8453
 
 # For each chain id: the Vaipakam Diamond address and your RPC endpoint.
-CHAIN_84532_DIAMOND=0x<the Diamond address for this network>
-CHAIN_84532_RPC_URL=https://<your RPC endpoint>
+CHAIN_8453_DIAMOND=0x<the Diamond address for this network>
+CHAIN_8453_RPC_URL=https://<your RPC endpoint>
 # Optional: watch only these loan ids (blank watches every active loan).
-CHAIN_84532_LOAN_IDS=
+CHAIN_8453_LOAN_IDS=
 
 # How often to look, in seconds.
 POLL_INTERVAL_SECONDS=60
@@ -71,6 +71,12 @@ repository, in
 network is deployed fresh, so read them from there rather than from a
 copy. `.env.example` lists every setting with notes.
 
+Liquidation needs swap quotes, and the bot has quote routes only for
+Ethereum (1), Base (8453), Arbitrum (42161), Optimism (10), Polygon zkEVM
+(1101) and BNB Chain (56). On any other network, test networks included,
+it still matches offers and extends loans. It skips every liquidation and
+logs `liquidation.no-quotes`, so it never sends one there.
+
 A public RPC endpoint works for a first look, but it will limit how
 often you can read, and you will lose most races to bots on paid
 endpoints.
@@ -89,7 +95,7 @@ include.
 | Step | Contract function | Gas measured | What you receive |
 | --- | --- | --- | --- |
 | Liquidate a loan below health factor 1 | `triggerLiquidation(loanId, sellAmount, routes)` | about 1,603,000 | the liquidator's incentive, which the contract sets and caps |
-| Match a lender offer with a borrower offer | `matchOffers(lenderOfferId, borrowerOfferId)` | about 4,296,000 | the matcher's share, which the contract sets; `previewMatch` states it before you send |
+| Match a lender offer with a borrower offer | `matchOffers(lenderOfferId, borrowerOfferId)` | about 4,296,000 | the matcher's share, which the contract sets |
 | Extend a loan both sides agreed to extend | `extendLoanInPlace(loanId, newRateBps, newDurationDays)` | not measured yet | nothing: it is a service step, and you pay only the fee |
 
 To turn gas into a fee, multiply by the gas price. For example, at a gas
