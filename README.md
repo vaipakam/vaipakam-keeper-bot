@@ -1,25 +1,112 @@
-# Vaipakam keeper bot — reference implementation
+# Vaipakam keeper bot
 
-A self-contained, MIT-licensed Node.js bot that competes for
-Vaipakam liquidations across every supported chain. **Liquidation
-is permissionless** on Vaipakam — anyone can run this bot, and
-anyone whose `triggerLiquidation` lands first earns the on-chain
-liquidator bonus.
+A small, MIT-licensed Node.js program that runs the Vaipakam steps
+**anyone may run**. No one has to approve you, and you need no
+account with Vaipakam. You need a wallet with some native coin for
+network fees, and an RPC endpoint for each network you want to watch.
 
-This is a standalone repo (originally extracted from the Vaipakam
-monorepo's `ops/keeper-bot/` folder). It tracks the upstream
-protocol's diamond ABI: when Vaipakam's diamond gains new
-selectors or changes `triggerLiquidation`'s signature, this repo
-gets a corresponding update.
+The bot runs three steps, each one a public contract function:
+
+- it liquidates a loan whose health factor has fallen below 1;
+- it matches a lender offer with a borrower offer into a loan;
+- it extends a loan whose lender and borrower have both agreed in
+  advance to an automatic extension.
+
+Each step is checked by the contract itself. The bot simulates every
+call first and sends only what the simulation accepts. It never holds
+anyone's money: the contract fixes every amount, and the bot's wallet
+pays only the network fee.
+
+## Start in one command
+
+You need Node.js 22 or newer and git.
 
 ```bash
-git clone <this-repo-url>
-cd vaipakam-keeper-bot
-npm install
-cp .env.example .env
-# edit .env per the inline notes
+git clone https://github.com/vaipakam/vaipakam-keeper-bot && cd vaipakam-keeper-bot && npm ci && cp .env.example .env
+```
+
+Edit `.env` (a short sample is below), then start the bot:
+
+```bash
 npm start
 ```
+
+That is the whole setup. The bot prints one JSON line per event, and it
+exits at start with a plain message if a setting is missing or malformed.
+
+## Sample settings file
+
+The smallest working `.env` watches one network. This one watches Base
+Sepolia, the main test network:
+
+```bash
+# The wallet that sends the steps. Use a fresh wallet that holds only
+# fee money: it never needs to hold anything else.
+KEEPER_PRIVATE_KEY=0x<your fresh wallet's private key>
+
+# The networks to watch, by chain id.
+CHAIN_IDS=84532
+
+# For each chain id: the Vaipakam Diamond address and your RPC endpoint.
+CHAIN_84532_DIAMOND=0x<the Diamond address for this network>
+CHAIN_84532_RPC_URL=https://<your RPC endpoint>
+# Optional: watch only these loan ids (blank watches every active loan).
+CHAIN_84532_LOAN_IDS=
+
+# How often to look, in seconds.
+POLL_INTERVAL_SECONDS=60
+
+# Optional quote keys for two swap aggregators. Without them the bot uses
+# the on-chain quote routes only.
+ZEROEX_API_KEY=
+ONEINCH_API_KEY=
+
+LOG_LEVEL=info
+```
+
+The Diamond address for each network is published in the Vaipakam
+repository, in
+[`packages/contracts/src/deployments.json`](https://github.com/vaipakam/vaipakam/blob/main/packages/contracts/src/deployments.json)
+(the `diamond` field under the chain id). Addresses change when a
+network is deployed fresh, so read them from there rather than from a
+copy. `.env.example` lists every setting with notes.
+
+A public RPC endpoint works for a first look, but it will limit how
+often you can read, and you will lose most races to bots on paid
+endpoints.
+
+## The steps and what each costs in network fees
+
+The fee for a step is the gas it uses times the network's gas price at
+the time. The gas figures below are Vaipakam's own measurements of each
+step on its test suite (`contracts/gas-suite/budgets.json` in the
+Vaipakam repository, measured on forge 1.8.6, 2026-12-02). A real loan
+can use more or less, depending on its assets and swap route. On a
+rollup network (Base, Arbitrum, Optimism) the fee also includes a charge
+for posting the transaction to Ethereum, which these figures do not
+include.
+
+| Step | Contract function | Gas measured | What you receive |
+| --- | --- | --- | --- |
+| Liquidate a loan below health factor 1 | `triggerLiquidation(loanId, sellAmount, routes)` | about 1,603,000 | the liquidator's incentive, which the contract sets and caps |
+| Match a lender offer with a borrower offer | `matchOffers(lenderOfferId, borrowerOfferId)` | about 4,296,000 | the matcher's share, which the contract sets; `previewMatch` states it before you send |
+| Extend a loan both sides agreed to extend | `extendLoanInPlace(loanId, newRateBps, newDurationDays)` | not measured yet | nothing: it is a service step, and you pay only the fee |
+
+To turn gas into a fee, multiply by the gas price. For example, at a gas
+price of 0.01 gwei a liquidation of about 1,603,000 gas costs about
+0.000016 of the network's native coin; at 20 gwei it costs about 0.032.
+Check the current gas price on the network before you fund the wallet.
+
+**When you pay a fee and get nothing.** The bot simulates every call
+first, and a call the simulation refuses is never sent, so it costs
+nothing. A call that passes the simulation can still fail on chain if
+another bot's call lands first in the same block. That failed call
+costs its fee. This is the normal cost of a race, and it is why the
+bot reads often and works best on a fast, paid endpoint.
+
+**What a leaked key costs.** The wallet holds no authority over any
+loan. A leaked key can spend the fee money in the wallet, and anything
+else you keep there, so keep only fee money in it.
 
 ## What the bot does
 
