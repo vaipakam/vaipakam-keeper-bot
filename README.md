@@ -309,8 +309,9 @@ missing venue.
 
 ## License
 
-MIT. Use, fork, and modify freely. No warranty; running this bot
-in production is at your own risk.
+MIT (see `LICENSE` and `NOTICE`). Copyright (c) 2026 Rajasekar S P
+(proprietor of Vaipakam). Use, fork, and modify freely. No warranty;
+running this bot in production is at your own risk.
 
 ## Contact
 

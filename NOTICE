@@ -1,0 +1,12 @@
+Vaipakam reference keeper bot
+Copyright (c) 2026 Rajasekar S P (proprietor of Vaipakam)
+
+Vaipakam was created by Rajasekar S P.
+
+This program is under the MIT License (see LICENSE). The Vaipakam platform
+it works with is licensed separately; the platform's repository explains
+which license covers each part in LICENSING.md:
+https://github.com/vaipakam/vaipakam/blob/main/LICENSING.md
+
+The ABI files under src/abis/ are generated from the platform's contracts,
+whose ABIs and interfaces are under the Apache License 2.0.
