@@ -9,16 +9,6 @@ export default [
         "name": "loanId",
         "type": "uint256",
         "internalType": "uint256"
-      },
-      {
-        "name": "newRateBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "newDurationDays",
-        "type": "uint256",
-        "internalType": "uint256"
       }
     ],
     "outputs": [],
@@ -26,19 +16,61 @@ export default [
   },
   {
     "type": "function",
-    "name": "getAutoExtendLendUntil",
+    "name": "extensionPlan",
     "inputs": [
       {
         "name": "loanId",
         "type": "uint256",
         "internalType": "uint256"
+      },
+      {
+        "name": "caller",
+        "type": "address",
+        "internalType": "address"
       }
     ],
     "outputs": [
       {
-        "name": "lendUntil",
-        "type": "uint64",
-        "internalType": "uint64"
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct AutoLifecycleFacet.ExtensionPlan",
+        "components": [
+          {
+            "name": "rateBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "durationDays",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "newEnd",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "borrowerHolder",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "lenderHolder",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "maxExtensionFee",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "automated",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ]
       }
     ],
     "stateMutability": "view"
@@ -63,13 +95,18 @@ export default [
         "name": "closesAt",
         "type": "uint64",
         "internalType": "uint64"
+      },
+      {
+        "name": "pausedAsset",
+        "type": "address",
+        "internalType": "address"
       }
     ],
     "stateMutability": "view"
   },
   {
     "type": "function",
-    "name": "getExtendFunding",
+    "name": "previewExtension",
     "inputs": [
       {
         "name": "loanId",
@@ -77,125 +114,29 @@ export default [
         "internalType": "uint256"
       },
       {
-        "name": "holder",
+        "name": "caller",
         "type": "address",
         "internalType": "address"
       }
     ],
     "outputs": [
       {
-        "name": "asset",
-        "type": "address",
-        "internalType": "address"
+        "name": "rateBps",
+        "type": "uint16",
+        "internalType": "uint16"
       },
       {
-        "name": "reserved",
+        "name": "durationDays",
         "type": "uint256",
         "internalType": "uint256"
       },
       {
-        "name": "otherFree",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "chargeNow",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "chargeAtGraceEnd",
-        "type": "uint256",
-        "internalType": "uint256"
+        "name": "refusal",
+        "type": "bytes",
+        "internalType": "bytes"
       }
     ],
     "stateMutability": "view"
-  },
-  {
-    "type": "event",
-    "name": "ExtendChargeDrawn",
-    "inputs": [
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
-      {
-        "name": "holder",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
-        "name": "asset",
-        "type": "address",
-        "indexed": false,
-        "internalType": "address"
-      },
-      {
-        "name": "fromReserve",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "fromFree",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "reserved",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "ExtensionFeeCharged",
-    "inputs": [
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
-      {
-        "name": "payer",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
-        "name": "asset",
-        "type": "address",
-        "indexed": false,
-        "internalType": "address"
-      },
-      {
-        "name": "fee",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "paidDays",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "newPaidDays",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
   },
   {
     "type": "event",
@@ -230,6 +171,18 @@ export default [
         "type": "uint256",
         "indexed": false,
         "internalType": "uint256"
+      },
+      {
+        "name": "gasPrice",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "perCallCeilingHit",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
       }
     ],
     "anonymous": false
@@ -321,29 +274,26 @@ export default [
     "anonymous": false
   },
   {
-    "type": "event",
-    "name": "LoanInterestPaid",
+    "type": "error",
+    "name": "AdvanceLocksPosition",
     "inputs": [
       {
         "name": "loanId",
         "type": "uint256",
-        "indexed": true,
         "internalType": "uint256"
-      },
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "AssetPaused",
+    "inputs": [
       {
         "name": "asset",
         "type": "address",
-        "indexed": true,
         "internalType": "address"
-      },
-      {
-        "name": "gross",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
       }
-    ],
-    "anonymous": false
+    ]
   },
   {
     "type": "error",
@@ -357,29 +307,8 @@ export default [
   },
   {
     "type": "error",
-    "name": "AutoExtendEndTimeOverflow",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "AutoExtendExpiryExceedsCap",
     "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "AutoExtendPastLendUntil",
-    "inputs": [
-      {
-        "name": "newEnd",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "lendUntil",
-        "type": "uint64",
-        "internalType": "uint64"
-      }
-    ]
   },
   {
     "type": "error",
@@ -415,55 +344,8 @@ export default [
   },
   {
     "type": "error",
-    "name": "EncumbranceUnderflow",
-    "inputs": [
-      {
-        "name": "user",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "asset",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "tokenId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "requested",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "available",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "EnforcedPause",
     "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "ExtensionFeeAboveCap",
-    "inputs": [
-      {
-        "name": "fee",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "cap",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
   },
   {
     "type": "error",
@@ -509,55 +391,8 @@ export default [
   },
   {
     "type": "error",
-    "name": "KeeperAccessRequired",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "LoanNotActive",
     "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "LoanReserveInsufficient",
-    "inputs": [
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "holder",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "kind",
-        "type": "uint8",
-        "internalType": "uint8"
-      },
-      {
-        "name": "requested",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "available",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "LoanReserveKindUnknown",
-    "inputs": [
-      {
-        "name": "kind",
-        "type": "uint8",
-        "internalType": "uint8"
-      }
-    ]
   },
   {
     "type": "error",
@@ -577,6 +412,11 @@ export default [
   {
     "type": "error",
     "name": "PositionNFTNotSet",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PriceReadEmptyRevert",
     "inputs": []
   },
   {
@@ -639,17 +479,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "SafeERC20FailedOperation",
-    "inputs": [
-      {
-        "name": "token",
-        "type": "address",
-        "internalType": "address"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "SanctionedAddress",
     "inputs": [
       {
@@ -661,45 +490,8 @@ export default [
   },
   {
     "type": "error",
-    "name": "TokenDeliveryShort",
-    "inputs": [
-      {
-        "name": "token",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "requested",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "received",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "TokenOverDebit",
-    "inputs": [
-      {
-        "name": "token",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "sent",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "debited",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
+    "name": "SanctionsOracleUnavailable",
+    "inputs": []
   },
   {
     "type": "error",

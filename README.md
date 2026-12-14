@@ -96,7 +96,7 @@ include.
 | --- | --- | --- | --- |
 | Liquidate a loan below health factor 1 | `triggerLiquidation(loanId, sellAmount, routes)` | about 1,603,000 | the liquidator's incentive, which the contract sets and caps |
 | Match a lender offer with a borrower offer | `matchOffers(lenderOfferId, borrowerOfferId)` | about 4,296,000 | the matcher's share, which the contract sets |
-| Extend a loan both sides agreed to extend | `extendLoanInPlace(loanId, newRateBps, newDurationDays)` | not measured yet | nothing: it is a service step, and you pay only the fee |
+| Extend a loan both sides agreed to extend | `extendLoanInPlace(loanId)` (the contract sets the rate and term from the stored plan) | not measured yet | nothing: it is a service step, and you pay only the fee |
 
 To turn gas into a fee, multiply by the gas price. For example, at a gas
 price of 0.01 gwei a liquidation of about 1,603,000 gas costs about

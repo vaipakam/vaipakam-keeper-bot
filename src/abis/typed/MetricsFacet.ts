@@ -780,6 +780,21 @@ export default [
             "name": "chainId",
             "type": "uint256",
             "internalType": "uint256"
+          },
+          {
+            "name": "advanceOpen",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "advanceOwed",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "claimSplitPending",
+            "type": "bool",
+            "internalType": "bool"
           }
         ]
       }
@@ -916,11 +931,6 @@ export default [
             "name": "startTime",
             "type": "uint64",
             "internalType": "uint64"
-          },
-          {
-            "name": "interestPaidSinceLastPeriod",
-            "type": "uint128",
-            "internalType": "uint128"
           },
           {
             "name": "durationDays",
@@ -1066,6 +1076,16 @@ export default [
             "name": "rateFromLink",
             "type": "bool",
             "internalType": "bool"
+          },
+          {
+            "name": "liquidationHandlingFeeBpsAtInit",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "maxLiquidatorIncentiveBpsAtInit",
+            "type": "uint16",
+            "internalType": "uint16"
           }
         ]
       }
@@ -2012,7 +2032,28 @@ export default [
   },
   {
     "type": "error",
+    "name": "LedgerReadFailed",
+    "inputs": [
+      {
+        "name": "user",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "PositionNFTNotSet",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PriceReadEmptyRevert",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PriceReadOutOfGas",
     "inputs": []
   },
   {

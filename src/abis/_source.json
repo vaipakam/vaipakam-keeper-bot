@@ -1,5 +1,5 @@
 {
-  "monorepoCommit": "57f1f88a390f32b8fb68e32459f0c20d279e59d7",
-  "exportedAt": "2026-11-19T23:58:34Z",
-  "facets": ["MetricsFacet","RiskFacet","RiskMatchLiquidationFacet","ForcedSalePreviewFacet","LoanFacet","OfferCreateFacet","OfferAcceptFacet","OfferCancelFacet","OfferMatchFacet","ConfigFacet","AdminFacet","AutoLifecycleFacet","AutoLifecycleSettingsFacet"]
+  "monorepoCommit": "7e612c1aa3210ffa94aca7ba122f2aafd1bf65f3",
+  "exportedAt": "2026-12-14T03:24:22Z",
+  "facets": ["MetricsFacet","RiskFacet","RiskMatchLiquidationFacet","ForcedSalePreviewFacet","LoanFacet","OfferCreateFacet","OfferAcceptFacet","OfferCancelFacet","OfferMatchFacet","ConfigFacet","AdminFacet","AutoLifecycleFacet","AutoLifecycleSettingsFacet","StandingInstructionFacet","StandingInstructionPlanFacet","BorrowingFacet"]
 }
