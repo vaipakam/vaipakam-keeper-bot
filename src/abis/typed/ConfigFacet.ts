@@ -270,25 +270,11 @@ export default [
         "name": "internalMatchIncentivePerLegBps",
         "type": "uint256",
         "internalType": "uint256"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "getKeeperTier",
-    "inputs": [
+      },
       {
-        "name": "asset",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint8",
-        "internalType": "uint8"
+        "name": "internalMatchIncentiveSet",
+        "type": "bool",
+        "internalType": "bool"
       }
     ],
     "stateMutability": "view"
@@ -947,24 +933,6 @@ export default [
   },
   {
     "type": "function",
-    "name": "setFeesConfig",
-    "inputs": [
-      {
-        "name": "treasuryFeeBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "loanInitiationFeeBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
     "name": "setGraceBuckets",
     "inputs": [
       {
@@ -1014,24 +982,6 @@ export default [
         "name": "enabled",
         "type": "bool",
         "internalType": "bool"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setKeeperTier",
-    "inputs": [
-      {
-        "name": "asset",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "tier",
-        "type": "uint8",
-        "internalType": "uint8"
       }
     ],
     "outputs": [],
@@ -1518,6 +1468,19 @@ export default [
   },
   {
     "type": "function",
+    "name": "setTreasuryFeeBps",
+    "inputs": [
+      {
+        "name": "treasuryFeeBps",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "setTwaMinStakedDays",
     "inputs": [
       {
@@ -1747,25 +1710,6 @@ export default [
   },
   {
     "type": "event",
-    "name": "FeesConfigSet",
-    "inputs": [
-      {
-        "name": "treasuryFeeBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "loanInitiationFeeBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
     "name": "GraceBucketsUpdated",
     "inputs": [
       {
@@ -1805,31 +1749,6 @@ export default [
         "type": "bool",
         "indexed": false,
         "internalType": "bool"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "KeeperTierSet",
-    "inputs": [
-      {
-        "name": "asset",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
-        "name": "oldTier",
-        "type": "uint8",
-        "indexed": false,
-        "internalType": "uint8"
-      },
-      {
-        "name": "newTier",
-        "type": "uint8",
-        "indexed": false,
-        "internalType": "uint8"
       }
     ],
     "anonymous": false
@@ -2334,6 +2253,31 @@ export default [
   },
   {
     "type": "event",
+    "name": "TreasuryFeeBpsSet",
+    "inputs": [
+      {
+        "name": "by",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "oldBps",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "newBps",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "TwaMinStakedDaysSet",
     "inputs": [
       {
@@ -2655,17 +2599,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "InvalidLiquidityTier",
-    "inputs": [
-      {
-        "name": "provided",
-        "type": "uint8",
-        "internalType": "uint8"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "InvalidMaxOfferDurationDays",
     "inputs": [
       {
@@ -2937,11 +2870,6 @@ export default [
         "internalType": "uint256"
       }
     ]
-  },
-  {
-    "type": "error",
-    "name": "KeepersPaused",
-    "inputs": []
   },
   {
     "type": "error",
