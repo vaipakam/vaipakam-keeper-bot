@@ -11,12 +11,10 @@
  *   4. For each loan, read both `getAutoExtendBorrowerCaps(loanId)`
  *      and `getAutoExtendLenderCaps(loanId)`. Each getter applies the
  *      staleness fence — a transferred NFT returns `enabled: false`.
- *   5. When both sides are enabled + fresh, pick `newRateBps` at the
- *      lender's floor (most conservative for the borrower while still
- *      respecting the lender's minimum) and `newDurationDays` to fit
- *      `min(both maxNewExpiry)`, capped at 30 days per extension so
- *      consent doesn't roll forward indefinitely without
- *      re-affirmation.
+ *   5. When both sides are enabled + fresh, ask the contract's
+ *      `previewExtension(loanId, caller)` for the rate and term (vaipakam#3934:
+ *      the contract sets both by rule from the stored plan; the bot chooses
+ *      neither) and skip the loan when the preview states a refusal.
  *   6. Only inside the extension window (vaipakam#2738), read from the
  *      contract's own statement of it, `getAutoExtendWindow(loanId)`
  *      (opens three days before the pause-adjusted due date, never inside
@@ -25,11 +23,11 @@
  *      deployed before vaipakam#2738's contract half does not route the
  *      view, and this bot extends nothing there rather than judging the
  *      window on a copy of the rule.
- *   7. Submit `extendLoanInPlace(loanId, newRateBps, newDurationDays)`.
- *      The contract enforces every safety guard (window, grace expired,
- *      a term that does not extend or would make the loan defaultable
- *      sooner, sanctions, etc.) — the gas estimate refuses those before
- *      anything is broadcast, and we log and continue.
+ *   7. Submit `extendLoanInPlace(loanId)`. The contract enforces every
+ *      safety guard (window, grace expired, a term that does not extend or
+ *      would make the loan defaultable sooner, funding, sanctions, etc.) —
+ *      the gas estimate refuses those before anything is broadcast, and we
+ *      log and continue.
  *
  * Soft per-tick cap of 5 extends so one rogue chain can't burn the
  * keeper's gas budget; remainder rolled forward to the next tick.
@@ -53,8 +51,6 @@ import { ADMIN_ABI, AUTO_LIFECYCLE_ABI, AUTO_LIFECYCLE_SETTINGS_ABI, METRICS_ABI
 
 const SCAN_PAGE = 200n;
 const MAX_EXTENDS_PER_TICK = 5;
-const DEFAULT_EXTEND_DAYS = 30n;
-const SECONDS_PER_DAY = 86_400n;
 
 /**
  * Whether `now` is inside the window `getAutoExtendWindow` published for a
@@ -203,31 +199,38 @@ async function tryExtend(
   }
 
   if (!borrowerCaps.enabled || !lenderCaps.enabled) return false;
+  if (!walletClient.account) return false;
 
-  // Pick rate at the lender's floor — most conservative for the
-  // borrower while still respecting the lender's minimum. The
-  // contract enforces `minRateBps <= newRateBps <= ceiling`.
-  const ceiling =
-    lenderCaps.maxRateBps < borrowerCaps.maxRateBps
-      ? lenderCaps.maxRateBps
-      : borrowerCaps.maxRateBps;
-  const newRateBps = lenderCaps.minRateBps;
-  if (newRateBps > ceiling) return false; // no intersection
-
-  // Compute the duration that fits inside the tightest expiry cap.
-  const expiryCap =
-    lenderCaps.maxNewExpiry < borrowerCaps.maxNewExpiry
-      ? lenderCaps.maxNewExpiry
-      : borrowerCaps.maxNewExpiry;
-  const nowSec = BigInt(Math.floor(Date.now() / 1000));
-  if (expiryCap !== 0n && nowSec >= expiryCap) return false;
-
-  let newDurationDays = DEFAULT_EXTEND_DAYS;
-  if (expiryCap !== 0n) {
-    const remainingDays = (expiryCap - nowSec) / SECONDS_PER_DAY;
-    if (remainingDays < newDurationDays) newDurationDays = remainingDays;
-    if (newDurationDays === 0n) return false;
+  // vaipakam#3934 (K3) — the contract sets the rate and the term by rule from
+  // the stored plan; the bot chooses neither. Its preview states both, and
+  // the reason it would refuse (empty when it would not).
+  let newRateBps: number;
+  let newDurationDays: bigint;
+  let refusal: `0x${string}`;
+  try {
+    [newRateBps, newDurationDays, refusal] = await publicClient.readContract({
+      address: diamond,
+      abi: AUTO_LIFECYCLE_ABI,
+      functionName: 'previewExtension',
+      args: [loanIdBig, walletClient.account.address],
+    });
+  } catch (err) {
+    log.info('autoExtend.preview.unread', {
+      chain: chainId,
+      loanId: String(loanIdBig),
+      err: String(err).slice(0, 200),
+    });
+    return false;
   }
+  if (refusal !== '0x') {
+    log.debug('autoExtend.refused', {
+      chain: chainId,
+      loanId: String(loanIdBig),
+      refusal: refusal.slice(0, 10),
+    });
+    return false;
+  }
+  const nowSec = BigInt(Math.floor(Date.now() / 1000));
 
   // vaipakam#2738 — only inside the window the contract states. Read after
   // the caps: most loans carry no consent and never reach this read.
@@ -258,14 +261,12 @@ async function tryExtend(
     return false;
   }
 
-  if (!walletClient.account) return false;
-
   try {
     const hash = await walletClient.writeContract({
       address: diamond,
       abi: AUTO_LIFECYCLE_ABI,
       functionName: 'extendLoanInPlace',
-      args: [loanIdBig, newRateBps, newDurationDays],
+      args: [loanIdBig],
       chain: null,
       account: walletClient.account,
     });

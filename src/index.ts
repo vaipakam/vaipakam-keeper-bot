@@ -311,8 +311,8 @@ async function tickChain(cfg: BotConfig, ctx: ChainContext): Promise<void> {
   }
 
   // T-092 #518 — auto-extend pass. Discovers loans with both-side
-  // `autoExtendCaps.enabled` and submits `extendLoanInPlace` within
-  // the consent intersection. Skipped chain-by-chain when
+  // `autoExtendCaps.enabled` and submits `extendLoanInPlace` at the
+  // rate and term the contract's preview states. Skipped chain-by-chain when
   // `AdminFacet.getAutoExtendEnabled()` is false. Auto-refinance
   // composition with the matcher is a follow-up; the auto-extend
   // half mirrors the apps/keeper `runAutoLifecycle` pass.
