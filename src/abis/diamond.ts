@@ -26,6 +26,7 @@ import AutoLifecycleSettingsFacet from './typed/AutoLifecycleSettingsFacet.ts';
 import ConfigFacet from './typed/ConfigFacet.ts';
 import ForcedSalePreviewFacet from './typed/ForcedSalePreviewFacet.ts';
 import LoanFacet from './typed/LoanFacet.ts';
+import MatchPreviewFacet from './typed/MatchPreviewFacet.ts';
 import MetricsFacet from './typed/MetricsFacet.ts';
 import OfferCancelFacet from './typed/OfferCancelFacet.ts';
 import OfferMatchFacet from './typed/OfferMatchFacet.ts';
@@ -40,6 +41,7 @@ export const AUTO_LIFECYCLE_SETTINGS_ABI = [...AutoLifecycleSettingsFacet, ...DI
 export const CONFIG_ABI = [...ConfigFacet, ...DIAMOND_ERRORS] as const;
 export const FORCED_SALE_PREVIEW_ABI = [...ForcedSalePreviewFacet, ...DIAMOND_ERRORS] as const;
 export const LOAN_ABI = [...LoanFacet, ...DIAMOND_ERRORS] as const;
+export const MATCH_PREVIEW_ABI = [...MatchPreviewFacet, ...DIAMOND_ERRORS] as const;
 export const METRICS_ABI = [...MetricsFacet, ...DIAMOND_ERRORS] as const;
 export const OFFER_CANCEL_ABI = [...OfferCancelFacet, ...DIAMOND_ERRORS] as const;
 export const OFFER_MATCH_ABI = [...OfferMatchFacet, ...DIAMOND_ERRORS] as const;

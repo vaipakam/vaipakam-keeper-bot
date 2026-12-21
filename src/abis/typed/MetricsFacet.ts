@@ -1548,6 +1548,11 @@ export default [
             "name": "collateralQuantity",
             "type": "uint256",
             "internalType": "uint256"
+          },
+          {
+            "name": "collateralKind",
+            "type": "uint8",
+            "internalType": "enum LibVaipakam.CollateralKind"
           }
         ]
       },
@@ -2024,6 +2029,17 @@ export default [
       }
     ],
     "stateMutability": "view"
+  },
+  {
+    "type": "error",
+    "name": "BasketNotSupported",
+    "inputs": [
+      {
+        "name": "route",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ]
   },
   {
     "type": "error",
