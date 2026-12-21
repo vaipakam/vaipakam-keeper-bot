@@ -37,6 +37,33 @@ export default [
         "name": "amount",
         "type": "uint256",
         "internalType": "uint256"
+      },
+      {
+        "name": "proof",
+        "type": "tuple",
+        "internalType": "struct LibVaultCommitmentTypes.VaultProof",
+        "components": [
+          {
+            "name": "proof",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "nonce",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "deadline",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "sig",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
       }
     ],
     "outputs": [
@@ -1041,6 +1068,17 @@ export default [
   },
   {
     "type": "error",
+    "name": "BasketNotSupported",
+    "inputs": [
+      {
+        "name": "route",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "BorrowingFull",
     "inputs": [
       {
@@ -1159,6 +1197,17 @@ export default [
         "name": "topUpTriggerHf",
         "type": "uint64",
         "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "GetUserVaultFailed",
+    "inputs": [
+      {
+        "name": "reason",
+        "type": "string",
+        "internalType": "string"
       }
     ]
   },

@@ -549,6 +549,21 @@ export default [
             "name": "linkMarginBps",
             "type": "int16",
             "internalType": "int16"
+          },
+          {
+            "name": "minLiquidationLtvBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "maxLiqDiscountBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "dueBy",
+            "type": "uint64",
+            "internalType": "uint64"
           }
         ]
       },
@@ -621,6 +636,26 @@ export default [
             "name": "integrator",
             "type": "address",
             "internalType": "address"
+          },
+          {
+            "name": "sourceKind",
+            "type": "uint8",
+            "internalType": "enum LibVaipakam.LoanSource"
+          },
+          {
+            "name": "sourceRef",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "boundMinLiquidationLtvBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "boundMaxLiqDiscountBps",
+            "type": "uint16",
+            "internalType": "uint16"
           }
         ]
       }
@@ -833,6 +868,16 @@ export default [
             "internalType": "uint256"
           },
           {
+            "name": "sourceKind",
+            "type": "uint8",
+            "internalType": "enum LibVaipakam.LoanSource"
+          },
+          {
+            "name": "sourceRef",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
             "name": "treasuryFeeBpsAtInit",
             "type": "uint16",
             "internalType": "uint16"
@@ -881,11 +926,6 @@ export default [
   {
     "type": "error",
     "name": "AcceptNonceUsed",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "AcceptSignatureInvalid",
     "inputs": []
   },
   {
@@ -949,6 +989,33 @@ export default [
   {
     "type": "error",
     "name": "BaseChainIdNotSet",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BasketNotSupported",
+    "inputs": [
+      {
+        "name": "route",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "BasketOfferNeedsBasketAccept",
+    "inputs": [
+      {
+        "name": "offerId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "BasketOpenFailed",
     "inputs": []
   },
   {
@@ -2877,6 +2944,32 @@ export default [
   },
   {
     "type": "error",
+    "name": "OpeningStampBelowBound",
+    "inputs": [
+      {
+        "name": "lineBps",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "boundLineBps",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "discountBps",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "boundDiscountBps",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "OutflowLoanUnnamed",
     "inputs": [
       {
@@ -4699,33 +4792,6 @@ export default [
     "type": "error",
     "name": "RiskAndTermsConsentRequired",
     "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "SafeCastOverflowedUintDowncast",
-    "inputs": [
-      {
-        "name": "bits",
-        "type": "uint8",
-        "internalType": "uint8"
-      },
-      {
-        "name": "value",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "SafeCastOverflowedUintToInt",
-    "inputs": [
-      {
-        "name": "value",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
   },
   {
     "type": "error",

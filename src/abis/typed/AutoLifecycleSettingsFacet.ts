@@ -926,6 +926,17 @@ export default [
   },
   {
     "type": "error",
+    "name": "BasketNotSupported",
+    "inputs": [
+      {
+        "name": "route",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "BorrowingFull",
     "inputs": [
       {
