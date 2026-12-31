@@ -213,67 +213,6 @@ export default [
     "anonymous": false
   },
   {
-    "type": "event",
-    "name": "LoanExtended",
-    "inputs": [
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
-      {
-        "name": "caller",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
-        "name": "oldRateBps",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "newRateBps",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "oldStartTime",
-        "type": "uint64",
-        "indexed": false,
-        "internalType": "uint64"
-      },
-      {
-        "name": "newStartTime",
-        "type": "uint64",
-        "indexed": false,
-        "internalType": "uint64"
-      },
-      {
-        "name": "oldDurationDays",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "newDurationDays",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "accruedInterest",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
     "type": "error",
     "name": "AdvanceLocksPosition",
     "inputs": [
@@ -360,6 +299,27 @@ export default [
   },
   {
     "type": "error",
+    "name": "ExtensionBlockedByOffset",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "offsetOfferId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "takeableUntil",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "ExtensionGraceExpired",
     "inputs": []
   },
@@ -383,11 +343,6 @@ export default [
         "internalType": "uint256"
       }
     ]
-  },
-  {
-    "type": "error",
-    "name": "FeeEntitlementRepriceFailed",
-    "inputs": []
   },
   {
     "type": "error",
@@ -422,12 +377,18 @@ export default [
   },
   {
     "type": "error",
-    "name": "PositionNFTNotSet",
-    "inputs": []
+    "name": "PositionClosed",
+    "inputs": [
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   },
   {
     "type": "error",
-    "name": "PriceReadEmptyRevert",
+    "name": "PositionNFTNotSet",
     "inputs": []
   },
   {
@@ -458,38 +419,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "RewardCustodyCallFailed",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "SafeCastOverflowedUintDowncast",
-    "inputs": [
-      {
-        "name": "bits",
-        "type": "uint8",
-        "internalType": "uint8"
-      },
-      {
-        "name": "value",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "SafeCastOverflowedUintToInt",
-    "inputs": [
-      {
-        "name": "value",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "SanctionedAddress",
     "inputs": [
       {
@@ -503,6 +432,17 @@ export default [
     "type": "error",
     "name": "SanctionsOracleUnavailable",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UnknownGraceSchedule",
+    "inputs": [
+      {
+        "name": "number",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ]
   },
   {
     "type": "error",

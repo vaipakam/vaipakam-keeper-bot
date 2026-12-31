@@ -225,6 +225,37 @@ export default [
   },
   {
     "type": "function",
+    "name": "getGraceSchedule",
+    "inputs": [
+      {
+        "name": "number",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "rows",
+        "type": "tuple[]",
+        "internalType": "struct LibVaipakam.GraceBucket[]",
+        "components": [
+          {
+            "name": "maxDurationDays",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "graceSeconds",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "getGraceSlotBounds",
     "inputs": [],
     "outputs": [
@@ -260,11 +291,6 @@ export default [
         "name": "enabled",
         "type": "bool",
         "internalType": "bool"
-      },
-      {
-        "name": "externalLiquidationPriorityWindowBps",
-        "type": "uint256",
-        "internalType": "uint256"
       },
       {
         "name": "internalMatchIncentivePerLegBps",
@@ -410,6 +436,30 @@ export default [
   },
   {
     "type": "function",
+    "name": "getOpeningGrace",
+    "inputs": [
+      {
+        "name": "durationDays",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "number",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "graceSeconds",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "getPaaAssets",
     "inputs": [],
     "outputs": [
@@ -514,6 +564,11 @@ export default [
     "outputs": [
       {
         "name": "minHealthFactor",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "tieredAdmissionHealthFactor",
         "type": "uint256",
         "internalType": "uint256"
       },
@@ -675,107 +730,6 @@ export default [
   },
   {
     "type": "function",
-    "name": "getTierLiquidationLtvBps",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "tier1",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "tier2",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "tier3",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "getTierLtvParams",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "tier1CeilBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier1HaircutBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2CeilBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2HaircutBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3CeilBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3HaircutBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "getTreasuryConvertConfig",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "targets",
-        "type": "tuple[]",
-        "internalType": "struct LibVaipakam.TreasuryConvertTarget[]",
-        "components": [
-          {
-            "name": "asset",
-            "type": "address",
-            "internalType": "address"
-          },
-          {
-            "name": "bps",
-            "type": "uint16",
-            "internalType": "uint16"
-          }
-        ]
-      },
-      {
-        "name": "usdThreshold",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxIntervalDays",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "lastConversionAt",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
     "name": "getTreasuryFeeBps",
     "inputs": [],
     "outputs": [
@@ -902,24 +856,6 @@ export default [
   },
   {
     "type": "function",
-    "name": "setFallbackSplit",
-    "inputs": [
-      {
-        "name": "lenderBonusBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "treasuryBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
     "name": "setFeeEntitlementEnabled",
     "inputs": [
       {
@@ -958,53 +894,12 @@ export default [
   },
   {
     "type": "function",
-    "name": "setInternalMatchConfig",
-    "inputs": [
-      {
-        "name": "externalLiquidationPriorityWindowBps_",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "internalMatchIncentivePerLegBps_",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
     "name": "setInternalMatchEnabled",
     "inputs": [
       {
         "name": "enabled",
         "type": "bool",
         "internalType": "bool"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setLiquidationConfig",
-    "inputs": [
-      {
-        "name": "handlingFeeBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "maxSlippageBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "maxIncentiveBps",
-        "type": "uint16",
-        "internalType": "uint16"
       }
     ],
     "outputs": [],
@@ -1053,6 +948,19 @@ export default [
   },
   {
     "type": "function",
+    "name": "setMaxLiquidationSlippageBps",
+    "inputs": [
+      {
+        "name": "maxSlippageBps",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "setMaxOfferDurationDays",
     "inputs": [
       {
@@ -1072,19 +980,6 @@ export default [
         "name": "cap",
         "type": "uint256",
         "internalType": "uint256"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setMaxPartialLiquidationCloseFactorBps",
-    "inputs": [
-      {
-        "name": "newBps",
-        "type": "uint16",
-        "internalType": "uint16"
       }
     ],
     "outputs": [],
@@ -1124,19 +1019,6 @@ export default [
         "name": "newValue",
         "type": "uint32",
         "internalType": "uint32"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setNotificationFee",
-    "inputs": [
-      {
-        "name": "newFeeVpfi1e18",
-        "type": "uint256",
-        "internalType": "uint256"
       }
     ],
     "outputs": [],
@@ -1341,146 +1223,6 @@ export default [
   },
   {
     "type": "function",
-    "name": "setTierLiquidationLtvBps",
-    "inputs": [
-      {
-        "name": "tier1",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setTierLtvParams",
-    "inputs": [
-      {
-        "name": "tier1CeilBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier1HaircutBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2CeilBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2HaircutBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3CeilBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3HaircutBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setTierMaxInitLtvBps",
-    "inputs": [
-      {
-        "name": "tier1",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setTreasuryConvertTargets",
-    "inputs": [
-      {
-        "name": "targets",
-        "type": "tuple[]",
-        "internalType": "struct LibVaipakam.TreasuryConvertTarget[]",
-        "components": [
-          {
-            "name": "asset",
-            "type": "address",
-            "internalType": "address"
-          },
-          {
-            "name": "bps",
-            "type": "uint16",
-            "internalType": "uint16"
-          }
-        ]
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setTreasuryConvertThresholds",
-    "inputs": [
-      {
-        "name": "usdThreshold",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxIntervalDays",
-        "type": "uint32",
-        "internalType": "uint32"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setTreasuryFeeBps",
-    "inputs": [
-      {
-        "name": "treasuryFeeBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
     "name": "setTwaMinStakedDays",
     "inputs": [
       {
@@ -1563,62 +1305,6 @@ export default [
     "stateMutability": "nonpayable"
   },
   {
-    "type": "function",
-    "name": "setVpfiTierDiscountBps",
-    "inputs": [
-      {
-        "name": "t1",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "t2",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "t3",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "t4",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setVpfiTierThresholds",
-    "inputs": [
-      {
-        "name": "t1",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t2",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t3",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t4",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
     "type": "event",
     "name": "AssetMinPartialBpsUpdated",
     "inputs": [
@@ -1678,25 +1364,6 @@ export default [
   },
   {
     "type": "event",
-    "name": "FallbackSplitSet",
-    "inputs": [
-      {
-        "name": "lenderBonusBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "treasuryBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
     "name": "FeeEntitlementEnabledSet",
     "inputs": [
       {
@@ -1710,32 +1377,31 @@ export default [
   },
   {
     "type": "event",
-    "name": "GraceBucketsUpdated",
+    "name": "GraceScheduleSet",
     "inputs": [
       {
-        "name": "bucketCount",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "InternalMatchConfigSet",
-    "inputs": [
-      {
-        "name": "externalLiquidationPriorityWindowBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
+        "name": "number",
+        "type": "uint32",
+        "indexed": true,
+        "internalType": "uint32"
       },
       {
-        "name": "internalMatchIncentivePerLegBps",
-        "type": "uint16",
+        "name": "rows",
+        "type": "tuple[]",
         "indexed": false,
-        "internalType": "uint16"
+        "internalType": "struct LibVaipakam.GraceBucket[]",
+        "components": [
+          {
+            "name": "maxDurationDays",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "graceSeconds",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
       }
     ],
     "anonymous": false
@@ -1749,31 +1415,6 @@ export default [
         "type": "bool",
         "indexed": false,
         "internalType": "bool"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "LiquidationConfigSet",
-    "inputs": [
-      {
-        "name": "handlingFeeBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "maxSlippageBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "maxIncentiveBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
       }
     ],
     "anonymous": false
@@ -1824,6 +1465,19 @@ export default [
   },
   {
     "type": "event",
+    "name": "MaxLiquidationSlippageBpsSet",
+    "inputs": [
+      {
+        "name": "maxSlippageBps",
+        "type": "uint16",
+        "indexed": false,
+        "internalType": "uint16"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "MaxOfferDurationDaysSet",
     "inputs": [
       {
@@ -1844,19 +1498,6 @@ export default [
         "type": "uint256",
         "indexed": false,
         "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "MaxPartialLiquidationCloseFactorBpsSet",
-    "inputs": [
-      {
-        "name": "newBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
       }
     ],
     "anonymous": false
@@ -1896,19 +1537,6 @@ export default [
         "type": "uint32",
         "indexed": false,
         "internalType": "uint32"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "NotificationFeeSet",
-    "inputs": [
-      {
-        "name": "newFeeVpfi1e18",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
       }
     ],
     "anonymous": false
@@ -2115,169 +1743,6 @@ export default [
   },
   {
     "type": "event",
-    "name": "TierLiquidationLtvBpsSet",
-    "inputs": [
-      {
-        "name": "tier1",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "TierLtvParamsSet",
-    "inputs": [
-      {
-        "name": "tier1CeilBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier1HaircutBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2CeilBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2HaircutBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3CeilBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3HaircutBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "TierMaxInitLtvBpsSet",
-    "inputs": [
-      {
-        "name": "tier1",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "TierTableVersionBumped",
-    "inputs": [
-      {
-        "name": "newVersion",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "TreasuryConvertTargetsSet",
-    "inputs": [
-      {
-        "name": "count",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "TreasuryConvertThresholdsSet",
-    "inputs": [
-      {
-        "name": "usdThreshold",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxIntervalDays",
-        "type": "uint32",
-        "indexed": false,
-        "internalType": "uint32"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "TreasuryFeeBpsSet",
-    "inputs": [
-      {
-        "name": "by",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
-        "name": "oldBps",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "newBps",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
     "name": "TwaMinStakedDaysSet",
     "inputs": [
       {
@@ -2361,68 +1826,6 @@ export default [
     "anonymous": false
   },
   {
-    "type": "event",
-    "name": "VpfiTierDiscountsSet",
-    "inputs": [
-      {
-        "name": "t1",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "t2",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "t3",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "t4",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "VpfiTierThresholdsSet",
-    "inputs": [
-      {
-        "name": "t1",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "t2",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "t3",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "t4",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
     "type": "error",
     "name": "AccessControlUnauthorizedAccount",
     "inputs": [
@@ -2440,59 +1843,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "DiscountBpsTooHigh",
-    "inputs": [
-      {
-        "name": "bps",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxAllowed",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "FallbackSplitCombinedTooHigh",
-    "inputs": [
-      {
-        "name": "combinedBps",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxCombinedBps",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "FallbackSplitTooHigh",
-    "inputs": [
-      {
-        "name": "lenderBonusBps",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "treasuryBps",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxPerPartyBps",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "FeeEntitlementRequiresCanonicalVpfiChain",
     "inputs": []
   },
@@ -2504,38 +1854,6 @@ export default [
         "name": "reason",
         "type": "string",
         "internalType": "string"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "InternalMatchIncentiveAboveCap",
-    "inputs": [
-      {
-        "name": "provided",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxAllowed",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "InternalMatchWindowAboveCap",
-    "inputs": [
-      {
-        "name": "provided",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxAllowed",
-        "type": "uint256",
-        "internalType": "uint256"
       }
     ]
   },
@@ -2560,38 +1878,6 @@ export default [
       },
       {
         "name": "maxSec",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "InvalidFeeBps",
-    "inputs": [
-      {
-        "name": "bps",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxAllowed",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "InvalidIncentiveBps",
-    "inputs": [
-      {
-        "name": "bps",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxAllowed",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -2637,38 +1923,6 @@ export default [
         "name": "newValue",
         "type": "uint32",
         "internalType": "uint32"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "InvalidNotificationFee",
-    "inputs": [
-      {
-        "name": "provided",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "floor",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "ceil",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "InvalidPartialLiqCloseFactorBps",
-    "inputs": [
-      {
-        "name": "bps",
-        "type": "uint256",
-        "internalType": "uint256"
       }
     ]
   },
@@ -2786,17 +2040,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "InvalidTreasuryConvertTargets",
-    "inputs": [
-      {
-        "name": "reason",
-        "type": "string",
-        "internalType": "string"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "InvalidTwaMinStakedDays",
     "inputs": [
       {
@@ -2873,74 +2116,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "NonMonotoneTierDiscounts",
-    "inputs": [
-      {
-        "name": "t1",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t2",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t3",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t4",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "NonMonotoneTierLiquidationLtvBps",
-    "inputs": [
-      {
-        "name": "t1",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t2",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t3",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "NonMonotoneTierLtvBps",
-    "inputs": [
-      {
-        "name": "t1",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t2",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t3",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "NonMonotoneTierSizes",
     "inputs": [
       {
@@ -2960,32 +2135,6 @@ export default [
       },
       {
         "name": "t3Pad",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "NonMonotoneTierThresholds",
-    "inputs": [
-      {
-        "name": "t1",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t2",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t3",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "t4",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -3087,6 +2236,22 @@ export default [
   },
   {
     "type": "error",
+    "name": "SlippageBelowExitTolerance",
+    "inputs": [
+      {
+        "name": "bps",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "leastToleranceBps",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "TierLiqDiscountNonMonotonic",
     "inputs": [
       {
@@ -3134,134 +2299,12 @@ export default [
   },
   {
     "type": "error",
-    "name": "TierLiquidationLtvBpsTooHigh",
+    "name": "UnknownGraceSchedule",
     "inputs": [
       {
-        "name": "provided",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxAllowed",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "TierLiquidationLtvBpsTooLow",
-    "inputs": [
-      {
-        "name": "provided",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "minAllowed",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "TierLtvBpsTooHigh",
-    "inputs": [
-      {
-        "name": "provided",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "maxAllowed",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "TierLtvCeilTooHigh",
-    "inputs": [
-      {
-        "name": "tier",
-        "type": "uint8",
-        "internalType": "uint8"
-      },
-      {
-        "name": "ceilBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "maxBps",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "TierLtvCeilZero",
-    "inputs": [
-      {
-        "name": "tier",
-        "type": "uint8",
-        "internalType": "uint8"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "TierLtvCeilsNonMonotonic",
-    "inputs": [
-      {
-        "name": "tier1CeilBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier2CeilBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "tier3CeilBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "TierLtvHaircutTooHigh",
-    "inputs": [
-      {
-        "name": "tier",
-        "type": "uint8",
-        "internalType": "uint8"
-      },
-      {
-        "name": "haircutBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "TierSizeTooSmall",
-    "inputs": [
-      {
-        "name": "provided",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "minPad",
-        "type": "uint256",
-        "internalType": "uint256"
+        "name": "number",
+        "type": "uint32",
+        "internalType": "uint32"
       }
     ]
   }

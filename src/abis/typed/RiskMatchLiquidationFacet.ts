@@ -3,50 +3,16 @@
 export default [
   {
     "type": "function",
-    "name": "attemptInternalMatchAutoDispatch",
+    "name": "requireInternalMatchLeg",
     "inputs": [
       {
         "name": "loanId",
         "type": "uint256",
         "internalType": "uint256"
-      },
-      {
-        "name": "matcher",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
-    "outputs": [
-      {
-        "name": "dispatched",
-        "type": "bool",
-        "internalType": "bool"
-      }
-    ],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "executeAutoDispatchMatch",
-    "inputs": [
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "candidateId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "matcher",
-        "type": "address",
-        "internalType": "address"
       }
     ],
     "outputs": [],
-    "stateMutability": "nonpayable"
+    "stateMutability": "view"
   },
   {
     "type": "function",
@@ -226,43 +192,6 @@ export default [
   },
   {
     "type": "event",
-    "name": "InternalMatchRefusedShortDelivery",
-    "inputs": [
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
-      {
-        "name": "candidateId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
-      {
-        "name": "asset",
-        "type": "address",
-        "indexed": false,
-        "internalType": "address"
-      },
-      {
-        "name": "requested",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "received",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
     "name": "OwedAtInternalMatchRecorded",
     "inputs": [
       {
@@ -397,17 +326,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "CrossFacetCallFailed",
-    "inputs": [
-      {
-        "name": "reason",
-        "type": "string",
-        "internalType": "string"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "EncumbranceUnderflow",
     "inputs": [
       {
@@ -492,6 +410,17 @@ export default [
   },
   {
     "type": "error",
+    "name": "IntentPending",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "InternalMatchAssetMismatch",
     "inputs": [
       {
@@ -542,6 +471,17 @@ export default [
     "type": "error",
     "name": "InternalMatchDisabled",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InternalMatchLegSettlesInKind",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   },
   {
     "type": "error",
@@ -610,11 +550,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "OnlyDiamondInternal",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "PositionNFTNotSet",
     "inputs": []
   },
@@ -673,6 +608,17 @@ export default [
         "name": "received",
         "type": "uint256",
         "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "UnknownGraceSchedule",
+    "inputs": [
+      {
+        "name": "number",
+        "type": "uint32",
+        "internalType": "uint32"
       }
     ]
   }

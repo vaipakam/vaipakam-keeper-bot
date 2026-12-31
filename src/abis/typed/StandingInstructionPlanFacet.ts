@@ -114,55 +114,6 @@ export default [
             "internalType": "uint8"
           },
           {
-            "name": "topUpsNow",
-            "type": "tuple[]",
-            "internalType": "struct StandingInstructionPlanFacet.TopUpItem[]",
-            "components": [
-              {
-                "name": "loanId",
-                "type": "uint256",
-                "internalType": "uint256"
-              },
-              {
-                "name": "healthFactor",
-                "type": "uint256",
-                "internalType": "uint256"
-              },
-              {
-                "name": "amount",
-                "type": "uint256",
-                "internalType": "uint256"
-              }
-            ]
-          },
-          {
-            "name": "topUpSkipsNow",
-            "type": "tuple[]",
-            "internalType": "struct StandingInstructionPlanFacet.WalkSkip[]",
-            "components": [
-              {
-                "name": "loanId",
-                "type": "uint256",
-                "internalType": "uint256"
-              },
-              {
-                "name": "reason",
-                "type": "uint8",
-                "internalType": "uint8"
-              },
-              {
-                "name": "missing",
-                "type": "uint256",
-                "internalType": "uint256"
-              },
-              {
-                "name": "instruction",
-                "type": "uint8",
-                "internalType": "uint8"
-              }
-            ]
-          },
-          {
             "name": "paymentsNow",
             "type": "tuple[]",
             "internalType": "struct StandingInstructionPlanFacet.PaymentItem[]",
@@ -270,6 +221,11 @@ export default [
             "name": "amount",
             "type": "uint256",
             "internalType": "uint256"
+          },
+          {
+            "name": "onePriceSource",
+            "type": "bool",
+            "internalType": "bool"
           }
         ]
       },
@@ -373,6 +329,268 @@ export default [
   },
   {
     "type": "function",
+    "name": "previewReserveTopUp",
+    "inputs": [
+      {
+        "name": "borrowingId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "items",
+        "type": "tuple[]",
+        "internalType": "struct StandingInstructionPlanFacet.TopUpItem[]",
+        "components": [
+          {
+            "name": "loanId",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "healthFactor",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "amount",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "onePriceSource",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ]
+      },
+      {
+        "name": "skips",
+        "type": "tuple[]",
+        "internalType": "struct StandingInstructionPlanFacet.WalkSkip[]",
+        "components": [
+          {
+            "name": "loanId",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "reason",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "missing",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "instruction",
+            "type": "uint8",
+            "internalType": "uint8"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "refillPlan",
+    "inputs": [
+      {
+        "name": "borrowingId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct StandingInstructionPlanFacet.RefillPlan",
+        "components": [
+          {
+            "name": "gap",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "room",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "amount",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "reason",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "nextAt",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "binding",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "vault",
+            "type": "tuple",
+            "internalType": "struct LibVaultLienTypes.RefillRoom",
+            "components": [
+              {
+                "name": "rule",
+                "type": "tuple",
+                "internalType": "struct LibVaultLienTypes.Refill",
+                "components": [
+                  {
+                    "name": "commitment",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  },
+                  {
+                    "name": "asset",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "endsAt",
+                    "type": "uint64",
+                    "internalType": "uint64"
+                  },
+                  {
+                    "name": "ended",
+                    "type": "bool",
+                    "internalType": "bool"
+                  },
+                  {
+                    "name": "triggerHf",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "targetHf",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "floor",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "maxPerRefill",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "maxPerWindow",
+                    "type": "uint256",
+                    "internalType": "uint256"
+                  },
+                  {
+                    "name": "owner",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "signers",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  },
+                  {
+                    "name": "recoveryOuts",
+                    "type": "uint64",
+                    "internalType": "uint64"
+                  }
+                ]
+              },
+              {
+                "name": "room",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "reason",
+                "type": "uint8",
+                "internalType": "uint8"
+              },
+              {
+                "name": "nextAt",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "windowLeft",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "aboveFloor",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rowAmount",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "window",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "spacing",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "topUpLiftsTo",
+    "inputs": [
+      {
+        "name": "borrowingId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "levelHf",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "topUpNowFor",
     "inputs": [
       {
@@ -388,7 +606,7 @@ export default [
     ],
     "outputs": [
       {
-        "name": "",
+        "name": "amount",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -419,6 +637,39 @@ export default [
   },
   {
     "type": "error",
+    "name": "LedgerReadFailed",
+    "inputs": [
+      {
+        "name": "user",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "LedgerVaultMissing",
+    "inputs": [
+      {
+        "name": "user",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "PositionClosed",
+    "inputs": [
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "PositionNFTNotSet",
     "inputs": []
   },
@@ -431,5 +682,16 @@ export default [
     "type": "error",
     "name": "PriceReadOutOfGas",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UnknownGraceSchedule",
+    "inputs": [
+      {
+        "name": "number",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ]
   }
 ] as const;

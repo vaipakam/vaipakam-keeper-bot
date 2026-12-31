@@ -442,7 +442,7 @@ export default [
         ]
       }
     ],
-    "stateMutability": "nonpayable"
+    "stateMutability": "view"
   },
   {
     "type": "function",
@@ -1307,25 +1307,6 @@ export default [
     "stateMutability": "view"
   },
   {
-    "type": "function",
-    "name": "getUserVault",
-    "inputs": [
-      {
-        "name": "user",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
-    "outputs": [
-      {
-        "name": "proxy",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
-    "stateMutability": "nonpayable"
-  },
-  {
     "type": "event",
     "name": "OfferCreated",
     "inputs": [
@@ -1557,6 +1538,43 @@ export default [
     "type": "error",
     "name": "AonRequiresSingleValueAmount",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AssetNotOfStatedKind",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "kind",
+        "type": "uint8",
+        "internalType": "uint8"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "AssetPauseCountMoved",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "expected",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      {
+        "name": "live",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
   },
   {
     "type": "error",
@@ -2017,6 +2035,11 @@ export default [
   },
   {
     "type": "error",
+    "name": "CollateralQuantityMustBePositive",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "CollectionParentNotFillable",
     "inputs": [
       {
@@ -2414,11 +2437,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "CountriesNotCompatible",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "CrossFacetCallFailed",
     "inputs": [
       {
@@ -2688,6 +2706,22 @@ export default [
   },
   {
     "type": "error",
+    "name": "DepositoryHoldingExceeded",
+    "inputs": [
+      {
+        "name": "requested",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "holding",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "DestinationHasNoDayStanding",
     "inputs": [
       {
@@ -2732,6 +2766,22 @@ export default [
         "name": "chainId",
         "type": "uint32",
         "internalType": "uint32"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "DuplicateTierReferenceAsset",
+    "inputs": [
+      {
+        "name": "tier",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
       }
     ]
   },
@@ -2832,17 +2882,6 @@ export default [
         "name": "whichFlag",
         "type": "uint8",
         "internalType": "uint8"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "GetUserVaultFailed",
-    "inputs": [
-      {
-        "name": "reason",
-        "type": "string",
-        "internalType": "string"
       }
     ]
   },
@@ -3250,11 +3289,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "KYCRequired",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "KeeperAccessRequired",
     "inputs": []
   },
@@ -3473,6 +3507,27 @@ export default [
   },
   {
     "type": "error",
+    "name": "LendingLimitReached",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "roomLeft",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "lending",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "LiquidationFailed",
     "inputs": []
   },
@@ -3670,6 +3725,11 @@ export default [
   },
   {
     "type": "error",
+    "name": "NotLaunched",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "NotLender",
     "inputs": []
   },
@@ -3744,6 +3804,11 @@ export default [
   {
     "type": "error",
     "name": "OfferExpiryInPast",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "OfferFeatureNotSupported",
     "inputs": []
   },
   {
@@ -3899,8 +3964,35 @@ export default [
   },
   {
     "type": "error",
+    "name": "PayeeHasNoVault",
+    "inputs": [
+      {
+        "name": "payee",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "PeriodicInterestDisabled",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PeriodicInterestDueWithLoan",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "shortfall",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   },
   {
     "type": "error",
@@ -4049,6 +4141,17 @@ export default [
         "name": "asset",
         "type": "address",
         "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "PositionClosed",
+    "inputs": [
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
       }
     ]
   },
@@ -4497,7 +4600,18 @@ export default [
   {
     "type": "error",
     "name": "RecoveryAmountExceedsUnsolicited",
-    "inputs": []
+    "inputs": [
+      {
+        "name": "requested",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "untracked",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   },
   {
     "type": "error",
@@ -4988,6 +5102,11 @@ export default [
   {
     "type": "error",
     "name": "RentalQuantityAboveVaultRange",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "RentalQuantityMustBePositive",
     "inputs": []
   },
   {
@@ -5693,6 +5812,27 @@ export default [
     "type": "error",
     "name": "SaleListingTermsStale",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SaleLoanDueDateDiffers",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "signedDueAt",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "dueAt",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   },
   {
     "type": "error",
@@ -6503,6 +6643,22 @@ export default [
   },
   {
     "type": "error",
+    "name": "TakeoverPledgeNotCovered",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "offerId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "TokenDeliveryShort",
     "inputs": [
       {
@@ -6758,6 +6914,17 @@ export default [
   },
   {
     "type": "error",
+    "name": "UnknownGraceSchedule",
+    "inputs": [
+      {
+        "name": "number",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "UpdateNotAllowed",
     "inputs": []
   },
@@ -6821,17 +6988,6 @@ export default [
     "type": "error",
     "name": "VpfiNotAllowedAsRentalPrepay",
     "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "WithdrawalDelayOutOfRange",
-    "inputs": [
-      {
-        "name": "delay",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
   },
   {
     "type": "error",

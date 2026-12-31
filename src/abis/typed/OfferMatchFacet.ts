@@ -16,11 +16,6 @@ export default [
         "internalType": "uint256"
       },
       {
-        "name": "borrowerCollFloor",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
         "name": "matcher",
         "type": "address",
         "internalType": "address"
@@ -544,11 +539,6 @@ export default [
         ]
       },
       {
-        "name": "borrowerCollFloor",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
         "name": "matcher",
         "type": "address",
         "internalType": "address"
@@ -586,6 +576,57 @@ export default [
         "name": "borrowerOfferId",
         "type": "uint256",
         "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "matchOffersAsShown",
+    "inputs": [
+      {
+        "name": "lenderOfferId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "borrowerOfferId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "shown",
+        "type": "tuple",
+        "internalType": "struct OfferMatchFacet.ShownLoan",
+        "components": [
+          {
+            "name": "principal",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "rateBps",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "collateral",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "durationDays",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
       }
     ],
     "outputs": [
@@ -822,8 +863,95 @@ export default [
   },
   {
     "type": "error",
+    "name": "MatchDiffersFromShown",
+    "inputs": [
+      {
+        "name": "shown",
+        "type": "tuple",
+        "internalType": "struct OfferMatchFacet.ShownLoan",
+        "components": [
+          {
+            "name": "principal",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "rateBps",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "collateral",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "durationDays",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      },
+      {
+        "name": "actual",
+        "type": "tuple",
+        "internalType": "struct OfferMatchFacet.ShownLoan",
+        "components": [
+          {
+            "name": "principal",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "rateBps",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "collateral",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "durationDays",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "MatchHFTooLow",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "MatchLtvAboveTier",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "MatchOfferNotFound",
+    "inputs": [
+      {
+        "name": "offerId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "MatchRefused",
+    "inputs": [
+      {
+        "name": "verdict",
+        "type": "uint8",
+        "internalType": "uint8"
+      }
+    ]
   },
   {
     "type": "error",
@@ -855,6 +983,17 @@ export default [
         "type": "uint256",
         "internalType": "uint256"
       },
+      {
+        "name": "readyAt",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "PauseEndedRecently",
+    "inputs": [
       {
         "name": "readyAt",
         "type": "uint256",
@@ -911,6 +1050,11 @@ export default [
   },
   {
     "type": "error",
+    "name": "RentalNotMatchable",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "SanctionedAddress",
     "inputs": [
       {
@@ -933,6 +1077,17 @@ export default [
         "name": "party",
         "type": "address",
         "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "UnknownGraceSchedule",
+    "inputs": [
+      {
+        "name": "number",
+        "type": "uint32",
+        "internalType": "uint32"
       }
     ]
   },
