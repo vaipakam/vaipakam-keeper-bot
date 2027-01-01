@@ -29,8 +29,107 @@ export default [
   },
   {
     "type": "function",
+    "name": "assetAutoPauseLimits",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "availableAt",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      {
+        "name": "ceiling",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "usedInPeriod",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "periodEndsAt",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "assetPauseState",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "paused_",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "count",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "attachAssetPauseNotice",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "notice",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "autoPause",
     "inputs": [
+      {
+        "name": "reason",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "autoPauseAsset",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "signal",
+        "type": "uint8",
+        "internalType": "enum LibVaipakam.AssetPauseSignal"
+      },
       {
         "name": "reason",
         "type": "string",
@@ -62,6 +161,91 @@ export default [
         "name": "",
         "type": "uint256",
         "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "featureStopState",
+    "inputs": [
+      {
+        "name": "feature",
+        "type": "uint8",
+        "internalType": "enum LibVaipakam.FeatureSwitch"
+      },
+      {
+        "name": "subject",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "restartable",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "stops",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getAssetPause",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct LibVaipakam.AssetPauseView",
+        "components": [
+          {
+            "name": "standing",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "ground",
+            "type": "uint8",
+            "internalType": "enum LibVaipakam.AssetPauseGround"
+          },
+          {
+            "name": "pausedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "notice",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "signal",
+            "type": "uint8",
+            "internalType": "enum LibVaipakam.AssetPauseSignal"
+          },
+          {
+            "name": "windowUntil",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "count",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
       }
     ],
     "stateMutability": "view"
@@ -112,19 +296,6 @@ export default [
   },
   {
     "type": "function",
-    "name": "getMaxPartialLiquidationCloseFactorBps",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "capBps",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
     "name": "getPancakeswapV3Factory",
     "inputs": [],
     "outputs": [
@@ -132,29 +303,6 @@ export default [
         "name": "",
         "type": "address",
         "internalType": "address"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "getPartialLiquidationSizing",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "targetHfCeilingBps",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "deepUnderwaterHfBps",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "dustFloorNumeraire",
-        "type": "uint256",
-        "internalType": "uint256"
       }
     ],
     "stateMutability": "view"
@@ -265,19 +413,6 @@ export default [
   },
   {
     "type": "function",
-    "name": "isKYCEnforcementEnabled",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "enforced",
-        "type": "bool",
-        "internalType": "bool"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
     "name": "isKeeperStopped",
     "inputs": [
       {
@@ -365,10 +500,38 @@ export default [
         "name": "asset",
         "type": "address",
         "internalType": "address"
+      },
+      {
+        "name": "ground",
+        "type": "uint8",
+        "internalType": "enum LibVaipakam.AssetPauseGround"
+      },
+      {
+        "name": "notice",
+        "type": "bytes32",
+        "internalType": "bytes32"
       }
     ],
     "outputs": [],
     "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "pauseState",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "paused_",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "epoch",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
   },
   {
     "type": "function",
@@ -456,12 +619,48 @@ export default [
   },
   {
     "type": "function",
+    "name": "restartFeature",
+    "inputs": [
+      {
+        "name": "feature",
+        "type": "uint8",
+        "internalType": "enum LibVaipakam.FeatureSwitch"
+      },
+      {
+        "name": "subject",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "expectedStops",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "setAggregatorAdaptersPaused",
     "inputs": [
       {
         "name": "value",
         "type": "bool",
         "internalType": "bool"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setAssetAutoPauseCeiling",
+    "inputs": [
+      {
+        "name": "newCeiling",
+        "type": "uint8",
+        "internalType": "uint8"
       }
     ],
     "outputs": [],
@@ -521,19 +720,6 @@ export default [
   },
   {
     "type": "function",
-    "name": "setKYCEnforcement",
-    "inputs": [
-      {
-        "name": "enforced",
-        "type": "bool",
-        "internalType": "bool"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
     "name": "setKeepersPaused",
     "inputs": [
       {
@@ -553,29 +739,6 @@ export default [
         "name": "newFactory",
         "type": "address",
         "internalType": "address"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setPartialLiquidationSizing",
-    "inputs": [
-      {
-        "name": "targetHfCeilingBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "deepUnderwaterHfBps",
-        "type": "uint16",
-        "internalType": "uint16"
-      },
-      {
-        "name": "dustFloorNumeraire",
-        "type": "uint256",
-        "internalType": "uint256"
       }
     ],
     "outputs": [],
@@ -666,6 +829,24 @@ export default [
   },
   {
     "type": "function",
+    "name": "swapVenuesOn",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "on",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "registered",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "unpause",
     "inputs": [],
     "outputs": [],
@@ -679,6 +860,34 @@ export default [
         "name": "asset",
         "type": "address",
         "internalType": "address"
+      },
+      {
+        "name": "liftNotice",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "unpauseAssetIfPauseCount",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "expectedCount",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      {
+        "name": "liftNotice",
+        "type": "bytes32",
+        "internalType": "bytes32"
       }
     ],
     "outputs": [],
@@ -719,6 +928,18 @@ export default [
         "type": "bool",
         "indexed": false,
         "internalType": "bool"
+      },
+      {
+        "name": "stops",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "by",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       }
     ],
     "anonymous": false
@@ -738,6 +959,62 @@ export default [
   },
   {
     "type": "event",
+    "name": "AssetAutoPauseCeilingSet",
+    "inputs": [
+      {
+        "name": "ceiling",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "uint8"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "AssetAutoPaused",
+    "inputs": [
+      {
+        "name": "watcher",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "asset",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "signal",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum LibVaipakam.AssetPauseSignal"
+      },
+      {
+        "name": "until",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "count",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "reason",
+        "type": "string",
+        "indexed": false,
+        "internalType": "string"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "AssetPauseDisabled",
     "inputs": [
       {
@@ -745,6 +1022,30 @@ export default [
         "type": "address",
         "indexed": true,
         "internalType": "address"
+      },
+      {
+        "name": "ground",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum LibVaipakam.AssetPauseGround"
+      },
+      {
+        "name": "pausedAt",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "liftNotice",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "count",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
       }
     ],
     "anonymous": false
@@ -758,6 +1059,49 @@ export default [
         "type": "address",
         "indexed": true,
         "internalType": "address"
+      },
+      {
+        "name": "ground",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum LibVaipakam.AssetPauseGround"
+      },
+      {
+        "name": "notice",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "count",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "AssetPauseNoticeAttached",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "ground",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum LibVaipakam.AssetPauseGround"
+      },
+      {
+        "name": "notice",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
       }
     ],
     "anonymous": false
@@ -771,6 +1115,18 @@ export default [
         "type": "bool",
         "indexed": false,
         "internalType": "bool"
+      },
+      {
+        "name": "stops",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "by",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       }
     ],
     "anonymous": false
@@ -822,6 +1178,18 @@ export default [
         "type": "bool",
         "indexed": false,
         "internalType": "bool"
+      },
+      {
+        "name": "stops",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "by",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       }
     ],
     "anonymous": false
@@ -835,19 +1203,6 @@ export default [
         "type": "uint32",
         "indexed": false,
         "internalType": "uint32"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "KYCEnforcementSet",
-    "inputs": [
-      {
-        "name": "enforced",
-        "type": "bool",
-        "indexed": false,
-        "internalType": "bool"
       }
     ],
     "anonymous": false
@@ -886,6 +1241,18 @@ export default [
         "type": "bool",
         "indexed": false,
         "internalType": "bool"
+      },
+      {
+        "name": "stops",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "by",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       }
     ],
     "anonymous": false
@@ -930,31 +1297,6 @@ export default [
   },
   {
     "type": "event",
-    "name": "PartialLiquidationSizingSet",
-    "inputs": [
-      {
-        "name": "targetHfCeilingBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "deepUnderwaterHfBps",
-        "type": "uint16",
-        "indexed": false,
-        "internalType": "uint16"
-      },
-      {
-        "name": "dustFloorNumeraire",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
     "name": "PauseIntervalClosed",
     "inputs": [
       {
@@ -974,6 +1316,19 @@ export default [
         "type": "uint64",
         "indexed": false,
         "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PauseNotRecorded",
+    "inputs": [
+      {
+        "name": "record",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       }
     ],
     "anonymous": false
@@ -1000,6 +1355,18 @@ export default [
         "type": "bool",
         "indexed": false,
         "internalType": "bool"
+      },
+      {
+        "name": "stops",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "by",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       }
     ],
     "anonymous": false
@@ -1057,6 +1424,18 @@ export default [
         "type": "bool",
         "indexed": false,
         "internalType": "bool"
+      },
+      {
+        "name": "stops",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "by",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       }
     ],
     "anonymous": false
@@ -1126,11 +1505,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "AcceptSignatureInvalid",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "AcceptorMismatch",
     "inputs": []
   },
@@ -1164,6 +1538,123 @@ export default [
   {
     "type": "error",
     "name": "AlreadyLaunched",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AssetAutoPauseCeilingReached",
+    "inputs": [
+      {
+        "name": "ceiling",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "availableAt",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "AssetAutoPauseCoolingDown",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "availableAt",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "AssetNotPaused",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "AssetPauseCountMoved",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "expected",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      {
+        "name": "live",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "AssetPauseGroundMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AssetPauseNoticeAlreadySet",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "notice",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "AssetPauseNoticeMissing",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "AssetPauseReasonLength",
+    "inputs": [
+      {
+        "name": "provided",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "max",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "AssetPauseSignalMissing",
     "inputs": []
   },
   {
@@ -1228,6 +1719,22 @@ export default [
   {
     "type": "error",
     "name": "BaseChainIdNotSet",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BasketOfferNeedsBasketAccept",
+    "inputs": [
+      {
+        "name": "offerId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "BasketOpenFailed",
     "inputs": []
   },
   {
@@ -1996,11 +2503,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "CountriesNotCompatible",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "CrossFacetCallFailed",
     "inputs": [
       {
@@ -2292,6 +2794,22 @@ export default [
   },
   {
     "type": "error",
+    "name": "DuplicateTierReferenceAsset",
+    "inputs": [
+      {
+        "name": "tier",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "ExitLevelNotBelowTopUp",
     "inputs": [
       {
@@ -2336,6 +2854,80 @@ export default [
     "type": "error",
     "name": "FailedCall",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "FeatureNeverRan",
+    "inputs": [
+      {
+        "name": "feature",
+        "type": "uint8",
+        "internalType": "enum LibVaipakam.FeatureSwitch"
+      },
+      {
+        "name": "subject",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "FeatureNotStopped",
+    "inputs": [
+      {
+        "name": "feature",
+        "type": "uint8",
+        "internalType": "enum LibVaipakam.FeatureSwitch"
+      },
+      {
+        "name": "subject",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "FeatureStopCountMoved",
+    "inputs": [
+      {
+        "name": "feature",
+        "type": "uint8",
+        "internalType": "enum LibVaipakam.FeatureSwitch"
+      },
+      {
+        "name": "subject",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "expected",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      {
+        "name": "live",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "FeatureSubjectUnexpected",
+    "inputs": [
+      {
+        "name": "feature",
+        "type": "uint8",
+        "internalType": "enum LibVaipakam.FeatureSwitch"
+      },
+      {
+        "name": "subject",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
     "type": "error",
@@ -2701,6 +3293,27 @@ export default [
   },
   {
     "type": "error",
+    "name": "InvalidAssetAutoPauseCeiling",
+    "inputs": [
+      {
+        "name": "provided",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "min",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "max",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "InvalidAutoPauseCooldown",
     "inputs": [
       {
@@ -2753,17 +3366,7 @@ export default [
   },
   {
     "type": "error",
-    "name": "InvalidPartialLiqSizing",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "InvalidSaleOffer",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "KYCRequired",
     "inputs": []
   },
   {
@@ -2970,6 +3573,27 @@ export default [
   },
   {
     "type": "error",
+    "name": "LendingLimitReached",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "roomLeft",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "lending",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "LiquidationFailed",
     "inputs": []
   },
@@ -3094,6 +3718,11 @@ export default [
   {
     "type": "error",
     "name": "NotCanonicalVPFIChain",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotLaunched",
     "inputs": []
   },
   {
@@ -3270,8 +3899,35 @@ export default [
   },
   {
     "type": "error",
+    "name": "PayeeHasNoVault",
+    "inputs": [
+      {
+        "name": "payee",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "PeriodicInterestDisabled",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PeriodicInterestDueWithLoan",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "shortfall",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   },
   {
     "type": "error",
@@ -3826,7 +4482,18 @@ export default [
   {
     "type": "error",
     "name": "RecoveryAmountExceedsUnsolicited",
-    "inputs": []
+    "inputs": [
+      {
+        "name": "requested",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "untracked",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   },
   {
     "type": "error",
@@ -4986,6 +5653,27 @@ export default [
   },
   {
     "type": "error",
+    "name": "SaleLoanDueDateDiffers",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "signedDueAt",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "dueAt",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "SaleOfferAlreadyExists",
     "inputs": []
   },
@@ -6115,17 +6803,6 @@ export default [
     "type": "error",
     "name": "VpfiNotAllowedAsRentalPrepay",
     "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "WithdrawalDelayOutOfRange",
-    "inputs": [
-      {
-        "name": "delay",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
   },
   {
     "type": "error",

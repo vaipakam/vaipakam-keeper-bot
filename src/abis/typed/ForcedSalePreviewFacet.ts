@@ -3,6 +3,30 @@
 export default [
   {
     "type": "function",
+    "name": "closeOutPriceBasis",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "primaryAlone",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "closesAt",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "getFallbackGate",
     "inputs": [
       {
@@ -29,6 +53,54 @@ export default [
       }
     ],
     "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "previewAsCloseOut",
+    "inputs": [
+      {
+        "name": "asks",
+        "type": "tuple[]",
+        "internalType": "struct ICloseOutPreview.CloseOutAsk[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "kind",
+            "type": "uint8",
+            "internalType": "enum ICloseOutPreview.CloseOutAskKind"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "answers",
+        "type": "tuple[]",
+        "internalType": "struct ICloseOutPreview.CloseOutAnswer[]",
+        "components": [
+          {
+            "name": "ok",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "view_",
+            "type": "bytes4",
+            "internalType": "bytes4"
+          },
+          {
+            "name": "data",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "nonpayable"
   },
   {
     "type": "function",
@@ -154,12 +226,70 @@ export default [
   },
   {
     "type": "error",
+    "name": "BasketNotSupported",
+    "inputs": [
+      {
+        "name": "route",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "CloseOutPriceMissing",
+    "inputs": [
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "OraclePriceDivergence",
     "inputs": []
   },
   {
     "type": "error",
+    "name": "PriceGuardNumeraireMismatch",
+    "inputs": [
+      {
+        "name": "guard",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "recorded",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "guardNumeraire",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "PriceReadEmptyRevert",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "PriceReadOutOfGas",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ProtocolRegistryUnset",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ReentrancyGuardReentrantCall",
     "inputs": []
   },
   {
@@ -170,6 +300,17 @@ export default [
         "name": "token",
         "type": "address",
         "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "UnknownGraceSchedule",
+    "inputs": [
+      {
+        "name": "number",
+        "type": "uint32",
+        "internalType": "uint32"
       }
     ]
   }

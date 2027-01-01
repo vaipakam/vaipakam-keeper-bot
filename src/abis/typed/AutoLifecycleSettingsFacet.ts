@@ -263,6 +263,11 @@ export default [
         "name": "chargeAtGraceEnd",
         "type": "uint256",
         "internalType": "uint256"
+      },
+      {
+        "name": "chargeMostNow",
+        "type": "uint256",
+        "internalType": "uint256"
       }
     ],
     "stateMutability": "view"
@@ -766,81 +771,6 @@ export default [
   },
   {
     "type": "event",
-    "name": "BorrowingLoanAdded",
-    "inputs": [
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "BorrowingLoanDropped",
-    "inputs": [
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
-      {
-        "name": "reason",
-        "type": "uint8",
-        "indexed": false,
-        "internalType": "uint8"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "BorrowingOpened",
-    "inputs": [
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
-      {
-        "name": "owner",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
-        "name": "lendingAsset",
-        "type": "address",
-        "indexed": false,
-        "internalType": "address"
-      },
-      {
-        "name": "collateralAsset",
-        "type": "address",
-        "indexed": false,
-        "internalType": "address"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
     "name": "DefaultAutoRefinanceCapsChanged",
     "inputs": [
       {
@@ -926,28 +856,12 @@ export default [
   },
   {
     "type": "error",
-    "name": "BorrowingFull",
+    "name": "BasketNotSupported",
     "inputs": [
       {
-        "name": "borrowingId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "cap",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "BorrowingLoanNotEligible",
-    "inputs": [
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
+        "name": "route",
+        "type": "bytes4",
+        "internalType": "bytes4"
       }
     ]
   },
@@ -971,22 +885,6 @@ export default [
     "type": "error",
     "name": "BorrowingOrLoanRequired",
     "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "BorrowingPairMismatch",
-    "inputs": [
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
   },
   {
     "type": "error",
@@ -1044,22 +942,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "LoanAlreadyInBorrowing",
-    "inputs": [
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "LoanNotActive",
     "inputs": []
   },
@@ -1070,8 +952,35 @@ export default [
   },
   {
     "type": "error",
+    "name": "PeriodicCadenceMustSettleFirst",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PositionClosed",
+    "inputs": [
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "PositionNFTNotSet",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PositionNftsLocked",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
     "type": "error",
@@ -1136,5 +1045,21 @@ export default [
         "internalType": "uint256"
       }
     ]
+  },
+  {
+    "type": "error",
+    "name": "UnknownGraceSchedule",
+    "inputs": [
+      {
+        "name": "number",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "UnsupportedAssetTypeForExtend",
+    "inputs": []
   }
 ] as const;

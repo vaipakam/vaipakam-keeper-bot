@@ -37,6 +37,89 @@ export default [
         "name": "amount",
         "type": "uint256",
         "internalType": "uint256"
+      },
+      {
+        "name": "proof",
+        "type": "tuple",
+        "internalType": "struct LibVaultCommitmentTypes.VaultProof",
+        "components": [
+          {
+            "name": "proof",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "nonce",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "deadline",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "sig",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "b",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "fundCollateralReserveFromVault",
+    "inputs": [
+      {
+        "name": "borrowingId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "proof",
+        "type": "tuple",
+        "internalType": "struct LibVaultCommitmentTypes.VaultProof",
+        "components": [
+          {
+            "name": "proof",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "nonce",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "deadline",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "sig",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
       }
     ],
     "outputs": [
@@ -90,117 +173,6 @@ export default [
   },
   {
     "type": "function",
-    "name": "payInterestFromReserve",
-    "inputs": [
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "holder",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "amount",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "payRepaymentFromReserve",
-    "inputs": [
-      {
-        "name": "t",
-        "type": "tuple",
-        "internalType": "struct LibVaipakam.LegTerms",
-        "components": [
-          {
-            "name": "loanId",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "positionTokenId",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "purpose",
-            "type": "uint8",
-            "internalType": "enum LibVaipakam.LegPurpose"
-          },
-          {
-            "name": "asset",
-            "type": "address",
-            "internalType": "address"
-          },
-          {
-            "name": "amount",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "principalPart",
-            "type": "uint256",
-            "internalType": "uint256"
-          }
-        ]
-      },
-      {
-        "name": "holder",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "treasuryShare",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "basis",
-        "type": "tuple",
-        "internalType": "struct ITreasuryFeeHost.FeeBasis",
-        "components": [
-          {
-            "name": "kind",
-            "type": "uint8",
-            "internalType": "enum ITreasuryFeeHost.FeeKind"
-          },
-          {
-            "name": "base",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "shareBps",
-            "type": "uint256",
-            "internalType": "uint256"
-          }
-        ]
-      }
-    ],
-    "outputs": [
-      {
-        "name": "lenderParked",
-        "type": "bool",
-        "internalType": "bool"
-      }
-    ],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
     "name": "requireInstructionsCarriable",
     "inputs": [
       {
@@ -241,6 +213,35 @@ export default [
       }
     ],
     "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setReserveLeg",
+    "inputs": [
+      {
+        "name": "borrowingId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "b",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
     "stateMutability": "nonpayable"
   },
   {
@@ -341,40 +342,6 @@ export default [
   },
   {
     "type": "function",
-    "name": "topUpLoan",
-    "inputs": [
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "amount",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "hfBefore",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint8",
-        "internalType": "uint8"
-      }
-    ],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
     "name": "withdrawBorrowingReserve",
     "inputs": [
       {
@@ -403,33 +370,8 @@ export default [
   },
   {
     "type": "event",
-    "name": "BorrowingLoanAdded",
+    "name": "BasketLegTopUpRun",
     "inputs": [
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "BorrowingLoanDropped",
-    "inputs": [
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
-      },
       {
         "name": "loanId",
         "type": "uint256",
@@ -437,41 +379,76 @@ export default [
         "internalType": "uint256"
       },
       {
-        "name": "reason",
-        "type": "uint8",
-        "indexed": false,
-        "internalType": "uint8"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "BorrowingOpened",
-    "inputs": [
-      {
         "name": "borrowingId",
         "type": "uint256",
         "indexed": true,
         "internalType": "uint256"
       },
       {
-        "name": "owner",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
-        "name": "lendingAsset",
+        "name": "holder",
         "type": "address",
         "indexed": false,
         "internalType": "address"
       },
       {
-        "name": "collateralAsset",
+        "name": "asset",
         "type": "address",
         "indexed": false,
         "internalType": "address"
+      },
+      {
+        "name": "legIndex",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "newLegAmount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "hfBefore",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "hfAfter",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "reserveLeft",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "caller",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "hfAfterRead",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
+      },
+      {
+        "name": "onePriceSource",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
       }
     ],
     "anonymous": false
@@ -479,6 +456,49 @@ export default [
   {
     "type": "event",
     "name": "BorrowingReserveFunded",
+    "inputs": [
+      {
+        "name": "borrowingId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "holder",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "kind",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "uint8"
+      },
+      {
+        "name": "asset",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "reserved",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "BorrowingReserveFundedFromVault",
     "inputs": [
       {
         "name": "borrowingId",
@@ -619,6 +639,18 @@ export default [
         "type": "address",
         "indexed": false,
         "internalType": "address"
+      },
+      {
+        "name": "hfAfterRead",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
+      },
+      {
+        "name": "onePriceSource",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
       }
     ],
     "anonymous": false
@@ -723,68 +755,31 @@ export default [
   },
   {
     "type": "event",
-    "name": "PeriodicInterestSettled",
+    "name": "RefillRuleEndedByPlatform",
     "inputs": [
       {
-        "name": "loanId",
+        "name": "borrowingId",
         "type": "uint256",
         "indexed": true,
         "internalType": "uint256"
       },
       {
-        "name": "periodEndAt",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "expected",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "paidByBorrower",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "settler",
+        "name": "owner",
         "type": "address",
         "indexed": true,
         "internalType": "address"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
-    "name": "RepayPartialPeriodAdvanced",
-    "inputs": [
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "indexed": true,
-        "internalType": "uint256"
       },
       {
-        "name": "periodEndAt",
-        "type": "uint256",
+        "name": "commitment",
+        "type": "bytes32",
         "indexed": false,
-        "internalType": "uint256"
+        "internalType": "bytes32"
       },
       {
-        "name": "expected",
-        "type": "uint256",
+        "name": "reason",
+        "type": "uint8",
         "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "advancedBy",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
+        "internalType": "uint8"
       }
     ],
     "anonymous": false
@@ -828,6 +823,43 @@ export default [
         "type": "bool",
         "indexed": false,
         "internalType": "bool"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ReserveLegSet",
+    "inputs": [
+      {
+        "name": "borrowingId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "owner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "by",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "asset",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "settingsVersion",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
       }
     ],
     "anonymous": false
@@ -1041,7 +1073,7 @@ export default [
   },
   {
     "type": "error",
-    "name": "BorrowingFull",
+    "name": "BasketBorrowingOneLoan",
     "inputs": [
       {
         "name": "borrowingId",
@@ -1049,7 +1081,7 @@ export default [
         "internalType": "uint256"
       },
       {
-        "name": "cap",
+        "name": "loanId",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -1057,12 +1089,12 @@ export default [
   },
   {
     "type": "error",
-    "name": "BorrowingLoanNotEligible",
+    "name": "BasketNotSupported",
     "inputs": [
       {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
+        "name": "route",
+        "type": "bytes4",
+        "internalType": "bytes4"
       }
     ]
   },
@@ -1089,22 +1121,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "BorrowingPairMismatch",
-    "inputs": [
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "BorrowingUnknown",
     "inputs": [
       {
@@ -1118,6 +1134,38 @@ export default [
     "type": "error",
     "name": "BorrowingWalkActive",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "CollateralNotInCallersVault",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "collateralVaultOwner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "DepositoryHoldingExceeded",
+    "inputs": [
+      {
+        "name": "requested",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "holding",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   },
   {
     "type": "error",
@@ -1164,7 +1212,7 @@ export default [
   },
   {
     "type": "error",
-    "name": "LedgerVaultMissing",
+    "name": "LedgerReadFailed",
     "inputs": [
       {
         "name": "user",
@@ -1175,17 +1223,12 @@ export default [
   },
   {
     "type": "error",
-    "name": "LoanAlreadyInBorrowing",
+    "name": "LedgerVaultMissing",
     "inputs": [
       {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "borrowingId",
-        "type": "uint256",
-        "internalType": "uint256"
+        "name": "user",
+        "type": "address",
+        "internalType": "address"
       }
     ]
   },
@@ -1254,6 +1297,22 @@ export default [
   },
   {
     "type": "error",
+    "name": "LockedReservePaysOpenLoan",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "borrowingId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "NotAccountManager",
     "inputs": [
       {
@@ -1286,8 +1345,30 @@ export default [
   },
   {
     "type": "error",
+    "name": "PositionClosed",
+    "inputs": [
+      {
+        "name": "tokenId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "PositionNFTNotSet",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PositionNftsLocked",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
     "type": "error",
@@ -1298,6 +1379,17 @@ export default [
     "type": "error",
     "name": "PriceReadOutOfGas",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ProtectedVaultLocked",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
     "type": "error",
@@ -1322,15 +1414,47 @@ export default [
   },
   {
     "type": "error",
-    "name": "SafeCastOverflowedUintDowncast",
+    "name": "ReserveFromVaultTakesNoPermit",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ReserveLegInUse",
     "inputs": [
       {
-        "name": "bits",
-        "type": "uint8",
-        "internalType": "uint8"
+        "name": "borrowingId",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        "name": "value",
+        "name": "reserved",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ReserveLegInvalid",
+    "inputs": [
+      {
+        "name": "borrowingId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ReserveLegNotSet",
+    "inputs": [
+      {
+        "name": "borrowingId",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -1391,27 +1515,6 @@ export default [
   },
   {
     "type": "error",
-    "name": "TokenDeliveryShort",
-    "inputs": [
-      {
-        "name": "token",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "requested",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "received",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ]
-  },
-  {
-    "type": "error",
     "name": "TopUpBoundsInvalid",
     "inputs": [
       {
@@ -1428,7 +1531,39 @@ export default [
   },
   {
     "type": "error",
-    "name": "UnauthorizedCrossFacetCall",
-    "inputs": []
+    "name": "TopUpNotConsolidated",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "VaultOwnBalanceShort",
+    "inputs": [
+      {
+        "name": "owner",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "asset",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "own",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "needed",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   }
 ] as const;

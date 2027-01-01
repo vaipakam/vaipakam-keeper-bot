@@ -48,14 +48,15 @@ import {
   type WalletClient,
 } from 'viem';
 import { log } from '../log.ts';
-import { METRICS_ABI, OFFER_CANCEL_ABI, OFFER_MATCH_ABI } from '../abis/diamond.ts';
+import { MATCH_PREVIEW_ABI, METRICS_ABI, OFFER_CANCEL_ABI, OFFER_MATCH_ABI } from '../abis/diamond.ts';
 
 // Per-facet typed ABIs (src/abis/diamond.ts, #13): each call names the ABI
 // of the facet that defines its function, so viem types the call and a
 // contract signature change fails the typecheck instead of the run.
 // OfferFacet was split for the EIP-170 24,576-byte limit; this detector
-// reads getOffer from OfferCancelFacet and previewMatch / matchOffers
-// from OfferMatchFacet.
+// reads getOffer from OfferCancelFacet, previewMatch from MatchPreviewFacet
+// (moved off OfferMatchFacet, vaipakam #4734) and matchOffers from
+// OfferMatchFacet.
 
 /** Pagination size when scanning `getActiveOffersPaginated`. Same
  *  bound the liquidation scan uses for `getActiveLoansPaginated`. */
@@ -293,7 +294,7 @@ async function previewMatch(
   try {
     const raw = (await ctx.publicClient.readContract({
       address: ctx.diamond,
-      abi: OFFER_MATCH_ABI,
+      abi: MATCH_PREVIEW_ABI,
       functionName: 'previewMatch',
       args: [lenderId, borrowerId, self, self],
     }));

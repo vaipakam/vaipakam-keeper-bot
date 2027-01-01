@@ -498,6 +498,16 @@ export default [
         "name": "averageLtv",
         "type": "uint256",
         "internalType": "uint256"
+      },
+      {
+        "name": "unvalued",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "ltvUnread",
+        "type": "uint256",
+        "internalType": "uint256"
       }
     ],
     "stateMutability": "view"
@@ -571,232 +581,6 @@ export default [
         "name": "nextIdx",
         "type": "uint256",
         "internalType": "uint256"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "getNFTPositionSummary",
-    "inputs": [
-      {
-        "name": "tokenId",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "outputs": [
-      {
-        "name": "s",
-        "type": "tuple",
-        "internalType": "struct MetricsFacet.NFTPositionSummary",
-        "components": [
-          {
-            "name": "tokenId",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "offerId",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "loanId",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "isLender",
-            "type": "bool",
-            "internalType": "bool"
-          },
-          {
-            "name": "nftStatus",
-            "type": "uint8",
-            "internalType": "enum LibVaipakam.LoanPositionStatus"
-          },
-          {
-            "name": "loanStatus",
-            "type": "uint8",
-            "internalType": "enum LibVaipakam.LoanStatus"
-          },
-          {
-            "name": "principalAsset",
-            "type": "address",
-            "internalType": "address"
-          },
-          {
-            "name": "principalAssetType",
-            "type": "uint8",
-            "internalType": "enum LibVaipakam.AssetType"
-          },
-          {
-            "name": "principalSymbol",
-            "type": "string",
-            "internalType": "string"
-          },
-          {
-            "name": "principalDecimals",
-            "type": "uint8",
-            "internalType": "uint8"
-          },
-          {
-            "name": "principalAmount",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "principalTokenId",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "principalQuantity",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "prepayAsset",
-            "type": "address",
-            "internalType": "address"
-          },
-          {
-            "name": "prepaySymbol",
-            "type": "string",
-            "internalType": "string"
-          },
-          {
-            "name": "prepayDecimals",
-            "type": "uint8",
-            "internalType": "uint8"
-          },
-          {
-            "name": "prepayAmount",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "bufferAmount",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "interestRateBps",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "durationDays",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "collateralAsset",
-            "type": "address",
-            "internalType": "address"
-          },
-          {
-            "name": "collateralSymbol",
-            "type": "string",
-            "internalType": "string"
-          },
-          {
-            "name": "collateralDecimals",
-            "type": "uint8",
-            "internalType": "uint8"
-          },
-          {
-            "name": "collateralAmount",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "collateralAssetType",
-            "type": "uint8",
-            "internalType": "enum LibVaipakam.AssetType"
-          },
-          {
-            "name": "collateralLockedNow",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "claimableAsset",
-            "type": "address",
-            "internalType": "address"
-          },
-          {
-            "name": "claimableAmount",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "claimableAssetType",
-            "type": "uint8",
-            "internalType": "enum LibVaipakam.AssetType"
-          },
-          {
-            "name": "claimableSymbol",
-            "type": "string",
-            "internalType": "string"
-          },
-          {
-            "name": "claimableDecimals",
-            "type": "uint8",
-            "internalType": "uint8"
-          },
-          {
-            "name": "claimableTokenId",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "claimableQuantity",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "isClaimable",
-            "type": "bool",
-            "internalType": "bool"
-          },
-          {
-            "name": "surplusClaimAsset",
-            "type": "address",
-            "internalType": "address"
-          },
-          {
-            "name": "surplusClaimAmount",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "createdAt",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "chainId",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "advanceOpen",
-            "type": "bool",
-            "internalType": "bool"
-          },
-          {
-            "name": "advanceOwed",
-            "type": "uint256",
-            "internalType": "uint256"
-          },
-          {
-            "name": "claimSplitPending",
-            "type": "bool",
-            "internalType": "bool"
-          }
-        ]
       }
     ],
     "stateMutability": "view"
@@ -1043,7 +827,7 @@ export default [
             "internalType": "uint16"
           },
           {
-            "name": "treasuryFeeBpsAtInit",
+            "name": "treasuryFeeBps",
             "type": "uint16",
             "internalType": "uint16"
           },
@@ -1078,14 +862,34 @@ export default [
             "internalType": "bool"
           },
           {
-            "name": "liquidationHandlingFeeBpsAtInit",
+            "name": "liquidationHandlingFeeBps",
             "type": "uint16",
             "internalType": "uint16"
           },
           {
-            "name": "maxLiquidatorIncentiveBpsAtInit",
+            "name": "rewardMostBps",
             "type": "uint16",
             "internalType": "uint16"
+          },
+          {
+            "name": "rewardBaseBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "rewardAssetCapBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "matchFeeBpsPlusOne",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "graceSchedule",
+            "type": "uint32",
+            "internalType": "uint32"
           }
         ]
       }
@@ -1220,6 +1024,16 @@ export default [
         "name": "isPaused",
         "type": "bool",
         "internalType": "bool"
+      },
+      {
+        "name": "unvaluedCollateral",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "unvaluedDebt",
+        "type": "uint256",
+        "internalType": "uint256"
       }
     ],
     "stateMutability": "view"
@@ -1268,6 +1082,11 @@ export default [
         "name": "averageApr",
         "type": "uint256",
         "internalType": "uint256"
+      },
+      {
+        "name": "unvalued",
+        "type": "uint256",
+        "internalType": "uint256"
       }
     ],
     "stateMutability": "view"
@@ -1291,6 +1110,11 @@ export default [
         "name": "nftCollateralTvl",
         "type": "uint256",
         "internalType": "uint256"
+      },
+      {
+        "name": "unvalued",
+        "type": "uint256",
+        "internalType": "uint256"
       }
     ],
     "stateMutability": "view"
@@ -1308,6 +1132,11 @@ export default [
     "outputs": [
       {
         "name": "totalRevenueNumeraire",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "unvalued",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -1386,6 +1215,33 @@ export default [
         "name": "feesLast7dNumeraire",
         "type": "uint256",
         "internalType": "uint256"
+      },
+      {
+        "name": "unvalued",
+        "type": "tuple",
+        "internalType": "struct MetricsFacet.TreasuryUnvalued",
+        "components": [
+          {
+            "name": "balances",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "fees",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "feesLast24h",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "feesLast7d",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
       }
     ],
     "stateMutability": "view"
@@ -1548,6 +1404,11 @@ export default [
             "name": "collateralQuantity",
             "type": "uint256",
             "internalType": "uint256"
+          },
+          {
+            "name": "collateralKind",
+            "type": "uint8",
+            "internalType": "enum LibVaipakam.CollateralKind"
           }
         ]
       },
@@ -1923,17 +1784,22 @@ export default [
         "internalType": "uint256"
       },
       {
-        "name": "availableToClaimNumeraire",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
         "name": "healthFactor",
         "type": "uint256",
         "internalType": "uint256"
       },
       {
         "name": "activeLoanCount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "unvalued",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "healthUnread",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -1959,28 +1825,9 @@ export default [
         "name": "totalRentalVolumeNumeraire",
         "type": "uint256",
         "internalType": "uint256"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "hasInternalMatchCandidate",
-    "inputs": [
-      {
-        "name": "loanId",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "outputs": [
-      {
-        "name": "found",
-        "type": "bool",
-        "internalType": "bool"
       },
       {
-        "name": "candidateId",
+        "name": "unvalued",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -2024,6 +1871,17 @@ export default [
       }
     ],
     "stateMutability": "view"
+  },
+  {
+    "type": "error",
+    "name": "BasketNotSupported",
+    "inputs": [
+      {
+        "name": "route",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ]
   },
   {
     "type": "error",
